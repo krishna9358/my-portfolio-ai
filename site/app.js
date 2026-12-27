@@ -29,30 +29,20 @@ async function copy(value,message){
  try{await navigator.clipboard.writeText(value);$('.toast').textContent=message;clearTimeout(timeout);timeout=setTimeout(()=>$('.toast').textContent='',2200)}
  catch{window.prompt('Copy link',value)}
 }
-if($('.roles')){
+if(document.body.classList.contains('home')){
  const key=route.searchParams.get('case');
- const old={research:'/research/',writing:'/writing/',projects:'/projects/',experience:'/experience/',events:'/about/#events',reading:'/writing/#reading'};
+ const legacy={events:'/about/#events',writing:'/writing/',reading:'/writing/#reading',experiment:'/research/optimization/'};
+ const hash=route.hash.slice(1);
+ const focus=route.searchParams.get('focus');
+ const targets={sde:'projects',science:'research',mle:'experience'};
  if(Object.hasOwn(data.routes,key))location.replace(data.routes[key]);
- else if(Object.hasOwn(old,location.hash.slice(1)))location.replace(old[location.hash.slice(1)]);
- function select(key,save){
-  const mode=Object.hasOwn(data.tracks,key)?key:'all';
-  if(save){
-   const url=new URL(location.href);
-   if(mode==='all')url.searchParams.delete('focus');else url.searchParams.set('focus',mode);
-   url.hash='highlights';history.replaceState(null,'',url)
-  }
-  press($('.roles'),mode);
-  $('.featureGrid').innerHTML=data.tracks[mode].map(k=>data.cards[k]).join('');
-  $('.focusLine').hidden=mode==='all';$('#focusInfo').textContent=data.notes[mode]||'';
+ else if(Object.hasOwn(legacy,hash))location.replace(legacy[hash]);
+ else if(hash==='highlights'||(!hash&&focus)){
+  const anchor=Object.hasOwn(targets,focus)?targets[focus]:'projects';
+  location.replace('#'+anchor);
  }
- switcher('.roles',k=>select(k,true));
- all('[data-route]').forEach(a=>a.onclick=e=>{
-  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  e.preventDefault();select(a.dataset.route,true);$('#highlights').scrollIntoView();$('.roles [aria-pressed=true]').focus({preventScroll:true})
- });
- $('#copylink').onclick=()=>copy(location.href,'View link copied');
- if(route.searchParams.has('focus'))select(route.searchParams.get('focus'),false);
 }
+nav.addEventListener('click',()=>menuOpen(false));
 switcher('.eventswitch',key=>all('.eventgrid article').forEach(el=>el.hidden=key!=='all'&&el.dataset.type!==key));
 if($('.project-list')){
  let cat='All',expanded=false;

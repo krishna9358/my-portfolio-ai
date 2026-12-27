@@ -1238,3 +1238,19 @@ footer .footerlinks a{font:12px var(--mono)}
  .head{gap:6px}
  .brand span{font-size:19px}
 }
+
+.art-genos{display:grid;place-items:center;background:#d5e1c1 radial-gradient(#9ea88c .7px,transparent .9px) center/12px 12px}
+.art-genos>div{display:grid;gap:7px;background:#fbfaf6;color:var(--ink);width:65%;padding:5%;border:1px solid #adb49c;transform:rotate(-4deg);transition:transform .4s}
+.feature:hover .art-genos>div{transform:rotate(0)}
+.art-genos small{font-size:10px}
+.art-genos b{font-size:18px}
+.art-genos span{font:12px DM}
+@media(max-width:960px) and (min-width:761px){.art-genos>div{width:85%;gap:3px;padding:4%}}
+@media(max-width:760px){
+ body:not(.home) footer.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 8px}
+ body:not(.home) footer.wrap>div:first-child{grid-area:1/1/2/3;min-width:0;padding-right:40px}
+ body:not(.home) footer.wrap .mailme{overflow-wrap:anywhere;font-size:clamp(13px,3.75vw,16px)}
+ body:not(.home) footer.wrap .upward{grid-area:1/2;justify-self:end}
+ body:not(.home) footer.wrap .footerlinks{grid-area:2/1;margin:0}
+ body:not(.home) footer.wrap .socials{grid-area:2/2;justify-self:end}
+}

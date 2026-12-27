@@ -27,19 +27,20 @@ const assert=require('node:assert/strict');
  let hands=await stamp('#hands');assert(hands!==0,'hands ready');
  await wait(720);assert.notEqual(hands,await stamp('#hands'),'pixel animation');
  await click('#motion');await wait(120);hands=await stamp('#hands');await wait(280);assert.equal(hands,await stamp('#hands'),'pause hands');await click('#motion');
- await scroll('#experiment');
+ assert.equal(await count('#landscape'),0);
+ assert.equal(await count('#experience .work>a'),2);
+ assert.equal(await count('#projects>.wrap>.projectline'),3);
+ await click('#projects summary');assert.equal(await count('#projects details[open] .projectline'),3);
+ await go('research/optimization/');
+ await scroll('#landscape');
  let c=()=>stamp('#landscape');
  let a=await c();await wait(800);assert.notEqual((await c())===a,true,'animated canvas');
  await click('#playSurface');await wait(350);a=await c();await wait(300);assert.equal((await c())===a,true,'pause canvas');
  let r=await page.$eval('#landscape',e=>e.getBoundingClientRect().toJSON());
  await page.mouse.move(r.x+r.width/2,r.y+r.height/2);await page.mouse.down();await page.mouse.move(r.x+r.width*.78,r.y+r.height*.6,{steps:10});await page.mouse.up();await wait(230);
  assert.notEqual((await c())===a,true,'rotate surface');
- await click('[data-id="adam"]');await wait(155);assert.equal(await val('#runstep'),'60');assert(+await val('#runloss')<.16);
- await click('[data-id="momentum"]');await wait(150);assert(+await val('#runloss')<.06);
- await click('[data-id="gd"]');await click('#resetSurface');
- console.log('PASS hands animation, pause, drag, optimizer preview');
- await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);await wait(240);
- await follow('.figlink');await wait(200);
+ console.log('PASS animated hands, pause, experience, expanded projects, standalone lab');
+ await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);await wait(200);
  await slider('#iterations',60);await slider('#rate',.10);await wait(180);console.log('gradient descent',await val('#lossvalue'));assert((+await val('#lossvalue'))<.06);
  await page.select('#optimizer','adam');await wait(180);assert((+await val('#lossvalue'))>.85);
  await slider('#rate',.06);await wait(170);assert((+await val('#lossvalue'))<.17);
@@ -48,15 +49,14 @@ const assert=require('node:assert/strict');
  assert.equal(await val('#stepnumber'),'0');
  console.log('PASS 3D animation, pause, drag, lab, 3 methods, step, restart');
  await go('');
- for(const [mode,key] of Object.entries({sde:'editor',science:'vlm',mle:'amazon',all:'vlm'})){
-  await click('.roles [data-id="'+mode+'"]');
-  assert.equal(await run(()=>document.querySelector('.feature').dataset.idkey),key);
+ for(const [mode,key] of Object.entries({sde:'projects',science:'research',mle:'experience'})){
+  await go('?focus='+mode+'#highlights');
+  assert.equal(new URL(page.url()).hash,'#'+key);
  }
- await scroll('.quick');await click('.rolesline a[data-route="sde"]');assert.equal(await run(()=>location.search),'?focus=sde');
- await follow('.feature');assert.equal(await run(()=>document.querySelector('.detail').dataset.story),'editor');
+ await go('experience/mrmed/');
  await click('#advance');await click('#advance');assert.equal(await val('#advance'),'Undo');
  await go('projects/');
- await click('#moreprojects');assert.equal(await count('.project:not([hidden])'),25);
+ await click('#moreprojects');assert.equal(await count('.project:not([hidden])'),17);
  await click('.filters [data-id="Systems"]');await page.type('#search','redis');assert.equal(await count('.project:not([hidden])'),1);
  await follow('.project:not([hidden]) a.link');await click('#advance');assert.equal(await val('.step small'),'Step 2 of 5');
  await go('research/');assert.equal(await count('a[download]'),3);await follow('.panel a.link');
@@ -67,20 +67,39 @@ const assert=require('node:assert/strict');
  assert.equal(await run(()=>document.querySelector('.stickyFig').dataset.frame),'3');
  await go('about/');await click('[data-id="ml"]');assert.equal(await count('.eventgrid article:not([hidden])'),3);
  console.log('PASS role links, editor, projects, research, experience, 6 image use cases, scroll, events');
- await size(375);await go('');assert.equal(await run(()=>getComputedStyle(document.querySelector('nav')).display),'none');await click('#menu');assert.equal(await run(()=>getComputedStyle(document.querySelector('#menu .close')).display),'block');await click('#menu');await click('#menu');await follow('nav a');assert(page.url().includes('/research'));
+ await size(375);await go('');assert.equal(await run(()=>getComputedStyle(document.querySelector('nav')).display),'none');await click('#menu');assert.equal(await run(()=>getComputedStyle(document.querySelector('#menu .close')).display),'block');await click('#menu');await click('#menu');await follow('nav a');assert(page.url().includes('/experience'));
+ await go('writing/');assert.equal(await count('a.postcard[href^="/writing/"]'),4);
+ await follow('.postcard');
+ assert.equal(await val('#temp'),'1.0');assert(!(await val('#chances')).includes('NaN'));
+ await slider('#temperature',.2);assert.equal(await val('#chances>div span:last-child'),'99.3%');
+ assert.equal(await val('#temp'),'0.2');await click('#sample');assert((await val('#result')).includes('Draw 1'));
+ await follow('.nextpage');await click('[data-value="same"]');assert((await val('#wire')).includes('304 Not Modified'));
+ await click('[data-value="stale"]');assert((await val('#wire')).includes('200 OK'));
+ await follow('.nextpage');assert((await val('#verdict')).startsWith('401'));
+ await click('[data-value="viewer"]');assert.equal(await val('#verdict'),'200 OK');
+ await click('[data-value="edit"]');assert((await val('#verdict')).startsWith('403'));
+ await click('[data-value="editor"]');assert.equal(await val('#verdict'),'200 OK');
+ await click('[data-value="other"]');assert((await val('#verdict')).startsWith('403'));
+ await follow('.nextpage');await click('[data-value="large"]');assert((await val('#roundtrip')).includes('9007199254740992'));
+ await click('[data-value="quoted"]');assert((await val('#roundtrip')).includes('9007199254740993'));
+ await click('[data-value="broken"]');assert.equal(await val('#roundtrip'),'Invalid JSON');
+ await slider('#raw','{"ms":10}');assert.equal(await val('#roundtrip'),'{"ms":10}');
+ await follow('.nextpage');assert.equal(await count('#temperature'),1);
+ console.log('PASS all 4 native articles, interactive figures and the next-article loop');
  const files=require('child_process').execSync("find site -name index.html").toString().trim().split('\n').map(f=>f.slice(5,-10));
  for(let f of files){
   await go(f);
   assert.equal(await count('h1'),1,f);
+  assert.equal(await run(()=>new Set([...document.querySelectorAll('[id]')].map(e=>e.id)).size),await count('[id]'),f+' duplicate id');
   for(let w of (process.argv[2]?[390,1440]:[320,360,390,768,1024,1440])){
    await size(w);await check(w+f)
   }
  }
  console.log('tested',files.length,'routes');
  await go('');let routes=await run(()=>JSON.parse(document.querySelector('#data').textContent).routes);
- for(let s of ['experience','events','projects','writing','research']){
+ for(let s of ['events','writing','reading','experiment']){
   await page.goto(base+'?from=old'+s+'#'+s,{waitUntil:'domcontentloaded'}).catch(()=>{});await wait(320);
-  if(!page.url().includes('/'+(s==='events'?'about':s)))console.log('old hash',s,page.url())
+  assert(page.url().includes('/'+({events:'about',reading:'writing',experiment:'research/optimization',writing:'writing'})[s]))
  }
  for(const k of ['amazon','vlm','inspectra']){
   await page.goto(base+'?case='+k,{waitUntil:'domcontentloaded'}).catch(()=>{});await wait(400);

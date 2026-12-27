@@ -2,13 +2,12 @@
 // A moving band resamples the ink. Pointer and touch events send a ripple through it.
 (()=>{
  const photo=$('#photons'),canvas=$('#hands'),ctx=canvas.getContext('2d');
- const control=$('#motion'),hero=$('.cover'),field=$('.handframe'),word=$('#roleword');
- const roleNames=['Applied Scientist','ML Engineer','Software Engineer'];
+ const control=$('#motion'),hero=$('.cover'),field=$('.handframe');
  const bayer=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
  let cols,rows,art=[],w,h,mobile,screen,overlay;
  let visible=true,paused=reduce.matches,raf=0,clock=0,prev=0,progress=0,resizeReq;
  let px=-500,py=-500,flash=-20,originX=0,originY=0;
- let current=0,changed=0,ready=false;
+ let ready=false;
  const ground=['#31500b','#47670d','#61870e','#779c15','#56770e'];
  const bright=['#6f9813','#98c521','#a9dc21','#cef93f','#85ae12'];
  const clamp=(v)=>Math.max(0,Math.min(1,v));
@@ -56,20 +55,6 @@
   ready=true;photo.style.opacity=0;
   draw();schedule()
  }
- function title(){
-  const index=Math.floor(clock/4.6)%roleNames.length;
-  if(index!==current){current=index;changed=clock;word.textContent=roleNames[index]}
-  const f=(clock-changed)/.46;
-  if(f<1){
-   const name=roleNames[index];
-   const cut=Math.floor(f*(name.length+4));let out='';
-   const glyphs=':/?+*%×';
-   for(let i=0;i<name.length;i++){
-    out+=(i<cut||name[i]===' ')?name[i]:i<cut+3?glyphs[(i+Math.floor(clock*25))%glyphs.length]:''
-   }
-   word.textContent=out
-  }else if(word.textContent!==roleNames[index])word.textContent=roleNames[index]
- }
  function draw(){
   const W=canvas.width,H=canvas.height;
   ctx.clearRect(0,0,W,H);
@@ -106,7 +91,7 @@
   raf=0;if(!visible||document.hidden||paused||!ready)return;
   if(now-prev>32){
    clock+=Math.min(.075,(now-prev)/1000);prev=now;
-   title();draw()
+   draw()
   }
   schedule()
  }
@@ -114,7 +99,7 @@
  function sync(){
   control.setAttribute('aria-label',paused?'Play homepage animation':'Pause homepage animation');control.title=control.getAttribute('aria-label');
   hero.classList.toggle('freeze',paused);
-  if(paused){word.textContent=roleNames[current];if(ready)draw()}else schedule()
+  if(paused){if(ready)draw()}else schedule()
  }
  function aim(e){
   const r=canvas.getBoundingClientRect();px=(e.clientX-r.left)*cols/r.width;py=(e.clientY-r.top)*rows/r.height
@@ -130,7 +115,7 @@
  function update(){
   const r=field.getBoundingClientRect();
   progress=clamp((-r.y+r.height*.17)/(r.height*.97));
-  const dark=$('#experiment').getBoundingClientRect();
+  const dark=$('#experience').getBoundingClientRect();
   document.body.classList.toggle('onblack',dark.top<40&&dark.bottom>40)
  }
  window.addEventListener('scroll',update,{passive:true});

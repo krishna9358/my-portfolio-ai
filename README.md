@@ -10,16 +10,16 @@ Run `python3 -m http.server 8000 -d site` in the repository root and open [local
 
 ## Guide
 
-- The homepage opens with a halftone animation and a rotating title. Move or tap on the pixel field to send a ripple through the illustration. The pause control also holds the title. Below the introduction, visitors can try the 3D optimization demo and browse three selected pieces at a time. The [applied science](https://krishna-mohan-ai.vercel.app/?focus=science#highlights), [ML engineering](https://krishna-mohan-ai.vercel.app/?focus=mle#highlights) and [software](https://krishna-mohan-ai.vercel.app/?focus=sde#highlights) links still work.
-- Research has four studies with standalone pages and a separate [optimizer lab](https://krishna-mohan-ai.vercel.app/research/optimization/). The lab computes the derivatives of a synthetic two-parameter surface locally. The plot and loss curve represent this demonstration only.
-- Experience includes Amazon and MrMed. Scroll through the Amazon system diagram or compare six example edits. The original engineering metrics come from the résumé.
-- Projects has an archive of 25 entries, including two marked planned. Six projects have interactive walkthroughs. Software examples use fixed demonstration inputs.
-- Writing links to the four original articles and separates the reading list. Keep the old deployment available until those posts are migrated.
+- The homepage leads with Amazon and MrMed, followed by research, selected engineering projects and recognition. The animated hands respond to touch and pointer movement. Previous role-specific URLs take readers to the matching section.
+- The research index links to the VLM study under review, three publications and the standalone [optimizer lab](https://krishna-mohan-ai.vercel.app/research/optimization/).
+- Experience includes a six-workflow Amazon case study and MrMed’s dashboards, support assistant and editor.
+- Projects contains 17 entries, including seven interactive walkthroughs. The examples use demonstration inputs.
+- [Writing](https://krishna-mohan-ai.vercel.app/writing/) hosts four original articles and a separate external reading list. All article text is server-rendered at build time. The examples run entirely in the browser.
 - About contains the longer biography, education and events. Email and social links are available on every page.
 
 ## Editing
 
-The generated HTML is ready to deploy. To regenerate it, edit `render.py` for the index pages, `stories.py` for case studies, `cards.json` for the project list, role links and highlights, or `excerpts.json` for the reading list, articles, events, social links and diagram. Run `python3 stories.py` from the repository root to refresh all pages. Regeneration uses Python's standard library and overwrites the HTML files only.
+The generated HTML is ready to deploy. To regenerate it, edit `render.py` for the index pages, `stories.py` for case studies, `cards.json` for project metadata, `articles.py` for the blog and `excerpts.json` for the reading list, events, social links and diagram. Home and article styles are in `site/home.css` and `site/writing.css`. Edit `site/writing.js` for the interactive article figures. Run `python3 stories.py` from the repository root to refresh all pages. Regeneration uses Python's standard library and overwrites the HTML files only.
 
 The homepage animation in `site/exchange.js` uses an ordered dither, a moving highlight and an interactive pixel field. The other styles and interactions live in `site/style.css`, `site/app.js`, `site/cases.js`, `site/landscape.js` and `site/field.js`. The landscape uses a projected 3D mesh, analytic derivatives, three update rules and device-adaptive detail. Visitors can drag the plot or use the arrow keys. Pause, reset and reduced motion are supported. Old study links redirect to their new paths.
 
@@ -31,6 +31,7 @@ The committed HTML should match the generator output. Run these commands after m
 
 ```sh
 python3 stories.py
+python3 tests/links.py
 git diff --stat -- site
 for file in site/*.js; do node --check "$file"; done
 ```
