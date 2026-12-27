@@ -13,6 +13,7 @@ swirl=(root/'mark.svg').read_text()
 lab='/research/optimization/'
 base='https://krishna-mohan-ai.vercel.app'
 email='krishnamohan935852@gmail.com'
+resume_url='https://docs.google.com/document/d/1DLg7MkG599zgqKfkJx55YPeAhq14P2DB4vtIW_yyoBE/edit?usp=sharing'
 github='https://github.com/krishna9358/'
 def ext(url,label):return f'<a class="link" target="_blank" rel="noopener" href="{url}">{label} {ic("ne")}</a>'
 def a(url,label,cls='link',i='right'):return f'<a class="{cls}" href="{url}">{label} {ic(i) if i else ""}</a>'
@@ -27,7 +28,7 @@ def nav(page):
  return f'''<header><div class="wrap head">
  <a class="brand" href="/" aria-label="Krishna Mohan, home">{swirl}<span>/krishna/</span></a>
  <span class="longline"></span><nav id="navigation" aria-label="Main">{links}</nav><span class="longline"></span>
- <a class="resume" href="/Krishna-Mohan.pdf" target="_blank" rel="noopener">[ Résumé {ic('ne')} ]</a>
+ <a class="resume" href="{resume_url}" target="_blank" rel="noopener">[ Résumé {ic('ne')} ]</a>
  <button id="menu" aria-label="Open menu" aria-controls="navigation" aria-expanded="false"><span class="menu">[ Menu ]</span><span class="close">[ Close ]</span></button>
  </div><div id="progress"></div></header>'''
 footer=f'''<footer class="wrap"><div><a class="mailme" href="mailto:{email}">{email} {ic('ne')}</a></div>
@@ -200,7 +201,7 @@ about=f'''<div class="wrap about"><div class="bio"><div>
 <p>I’m a computer science student at JECRC University in Jaipur. I’m drawn to the point where a research question turns into an engineering decision.</p>
 <p>At Amazon, that meant deciding when to trust an image edit and when to spend another round of inference. At MrMed, I worked on how a support assistant could reuse answers to similar questions, and how writers could stay in control of AI edits.</p>
 <p>I’m interested in applied science, machine learning and software engineering roles.</p>
-<div class="outputs">{a('mailto:'+email,'Get in touch','primary','mail')}{ext('/Krishna-Mohan.pdf','Résumé')}</div></div>
+<div class="outputs">{a('mailto:'+email,'Get in touch','primary','mail')}{ext(resume_url,'Résumé')}</div></div>
 <figure class="portrait"><section><img src="/krishna.webp" alt="Krishna speaking into a microphone in a university auditorium" width="1500" height="1001"></section><figcaption>On campus</figcaption></figure></div>
 <div class="education"><strong>JECRC University</strong><span>B.Tech. Computer Science &amp; Engineering</span><span>2023 – 2027</span><span>500+ LeetCode problems solved</span></div>
 <section id="events" class="chapter"><div class="heading"><h2>Events &amp; recognition</h2>{extra['events']}</section>

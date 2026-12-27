@@ -47,6 +47,6 @@ Set `CHROME_BIN` to use your own Chrome executable. You can also pass a deployed
 
 ## Optional asset generation
 
-The PDF and web fonts are already in `site/`. To rebuild those assets, install `reportlab`, `fonttools` and `brotli` in a Python virtual environment. Run `python3 tools/cv.py /path/to/fonts` to generate the résumé or `python3 tools/fonts.py /path/to/fonts` for the web font subsets. The fonts directory should contain the family directories and TTF filenames in `tools/fonts.py`, with an OFL.txt for each family.
+All résumé buttons use the public Google Docs link in `resume_url` in `render.py`. The archived PDF and web fonts are in `site/`. To rebuild those assets, install `reportlab`, `fonttools` and `brotli` in a Python virtual environment. Run `python3 tools/cv.py /path/to/fonts` to generate the résumé or `python3 tools/fonts.py /path/to/fonts` for the web font subsets. The fonts directory should contain the family directories and TTF filenames in `tools/fonts.py`, with an OFL.txt for each family.
 
 Vercel can serve the checked-in site from the repository root using `vercel.json`. Regenerate and commit the HTML when changing the source data or templates.

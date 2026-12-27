@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, urljoin
+import ast
 import re
 
 root = Path('site')
@@ -21,12 +22,17 @@ class Parser(HTMLParser):
             if key in attrs:
                 self.refs.append(attrs[key])
 
+resume = next(ast.literal_eval(item.value) for item in ast.parse(Path('render.py').read_text()).body
+              if isinstance(item, ast.Assign) and getattr(item.targets[0], 'id', None) == 'resume_url')
+assert urlsplit(resume).hostname == 'docs.google.com'
 pages = {}
 for path in root.rglob('index.html'):
     page = Parser()
     page.feed(path.read_text())
     pages['/'+str(path.relative_to(root))[:-10]] = page
 for url, page in pages.items():
+    assert page.refs.count(resume) == (2 if url == '/about/' else 1), url
+    assert '/Krishna-Mohan.pdf' not in page.refs, url
     for ref in page.refs:
         link = urlsplit(urljoin(url, ref))
         assert link.hostname != 'krishna-mohan.vercel.app', (url, ref)
