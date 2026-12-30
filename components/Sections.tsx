@@ -1,41 +1,313 @@
+'use client';
+import Link from 'next/link';
 import logos from '@/content/logos.json';
-import { builds, closing, explore, me, papers, projects, tools } from '@/content/site';
-import { JobRow, ProjectRow } from './GlassRow';
-import Train from './Train';
-import { Metal, MetalButton, Pill, ResumeButton, Rise, Seat, Words } from './ui';
+import { about, closing, jobs, me, papers } from '@/content/site';
+import { caseBy } from '@/content/cases';
+import data from '@/content/posts.json';
+import Lab from './Lab';
+import ProjectGrid from './ProjectGrid';
+import { MetalButton, Pill, ResumeButton } from './ui';
+
 const L = logos as Record<string, { path: string }>;
 
-export const Builds = () => (
-  <section className="moment py-12 sm:py-[clamp(4.5rem,11vh,8rem)]" id="projects">
-    <div className="wrap flex flex-col items-center"><Seat id="builds" className="mb-6 sm:mb-8" nudge /><Rise className="spring"><Metal shape={{ hw: 0.42, hh: 0.42, r: 0.13, wobble: 0.12, rep: 2.1 }} seed={7} className="size-21 sm:size-24" /></Rise><Rise i={2} className="mt-4 sm:mt-8"><Pill n="01">{builds.title}</Pill></Rise></div>
-    <ProjectRow />
-    <div className="wrap mt-12 sm:mt-20"><div className="mx-auto max-w-[38ch] text-center text-balance"><p><Words text={builds.lead} /></p><Rise><p className="mt-4 text-muted">{builds.body}</p></Rise><Rise><p className="mt-4 text-muted">{builds.open} <a href="/projects/" className="linkline text-ink">All the case studies →</a></p></Rise><Rise className="mt-6"><span className="inline-block rounded-[1.4rem] bg-tint px-4 py-1 text-tint-ink">{builds.pill}</span></Rise></div></div>
+/** Section 1: Experience — Amazon & MrMed side-by-side, no carousel. */
+export const ExperienceSection = () => {
+  const workJobs = jobs.filter((j) => j.slug !== 'papers');
+  const flows: Record<string, [string, string][]> = {
+    amazon: [
+      ['Analyse', 'VLM facts'],
+      ['Generate', 'Diffusion'],
+      ['Verify', 'Gate (56%)'],
+      ['Exit / Refine', 'Bounded'],
+    ],
+    mrmed: [
+      ['Query', 'FastAPI'],
+      ['Cache', 'Redis'],
+      ['Retrieve', 'Bedrock KB'],
+      ['Route', 'Haiku / Sonnet'],
+    ],
+  };
+
+  return (
+    <section id="experience" className="wrap border-t border-black/[.08] py-16 sm:py-20 scroll-mt-16">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <Pill n="01">Experience</Pill>
+          <h2 className="mt-3 text-[clamp(1.5rem,2.6vw,2rem)] font-semibold tracking-[-.03em]">
+            Production ML &amp; software engineering
+          </h2>
+        </div>
+        <Link href="/work/" className="text-[.875rem] text-muted transition-colors hover:text-ink">
+          View all work →
+        </Link>
+      </div>
+
+      <div className="mt-10 grid gap-6 lg:grid-cols-2">
+        {workJobs.map((j) => {
+          const c = caseBy(j.slug);
+          return (
+            <article
+              key={j.slug}
+              className="flex flex-col rounded-[1.5rem] border border-black/[.08] bg-white p-6 sm:p-8"
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="text-[1.375rem] font-semibold tracking-[-.03em] text-ink">{j.title}</h3>
+                <span className="font-mono text-[.75rem] text-muted">{j.meta.split('·')[1]?.trim()}</span>
+              </div>
+              <p className="mt-1 text-[.875rem] text-muted">{j.meta.split('·')[0]?.trim()}</p>
+              <p className="mt-4 text-[.9375rem] leading-relaxed text-ink/90">{j.text}</p>
+
+              {/* Compact architecture strip */}
+              <ol className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label={`${j.title} architecture flow`}>
+                {flows[j.slug]?.map(([step, note], idx) => (
+                  <li key={step} className="rounded-xl bg-wash px-3 py-2.5">
+                    <span className="block font-mono text-[.6875rem] text-muted">0{idx + 1}</span>
+                    <span className="block text-[.8125rem] font-medium text-ink">{step}</span>
+                    <span className="block text-[.75rem] text-muted">{note}</span>
+                  </li>
+                ))}
+              </ol>
+
+              {/* Key metrics */}
+              <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-black/[.06] pt-5">
+                {c.numbers?.map(([k, v]) => (
+                  <div key={k}>
+                    <dd className="text-[1.1875rem] font-semibold tracking-[-.03em] text-ink tabular-nums">{v}</dd>
+                    <dt className="mt-0.5 text-[.75rem] leading-snug text-muted">{k}</dt>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="mt-auto pt-6">
+                <Link
+                  href={`/work/${j.slug}/`}
+                  className="inline-flex items-center text-[.875rem] font-medium text-flag hover:underline"
+                >
+                  Read full {j.title} case study →
+                </Link>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+};
+
+/** Section 2: Publications & Research + interactive Optimizer Lab (Fig. 1). */
+export const ResearchSection = () => (
+  <section id="research" className="wrap border-t border-black/[.08] py-16 sm:py-20 scroll-mt-16">
+    <div className="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <Pill n="02">Publications &amp; Research</Pill>
+        <h2 className="mt-3 text-[clamp(1.5rem,2.6vw,2rem)] font-semibold tracking-[-.03em]">
+          Peer-reviewed papers &amp; interactive lab
+        </h2>
+      </div>
+      <Link href="/research/" className="text-[.875rem] text-muted transition-colors hover:text-ink">
+        Full research notes &amp; charts →
+      </Link>
+    </div>
+
+    <ol className="mt-10 divide-y divide-black/[.08] rounded-[1.5rem] border border-black/[.08] bg-white px-6 sm:px-8">
+      {papers.map((p) => (
+        <li key={p.id} className="grid gap-x-8 gap-y-3 py-6 lg:grid-cols-[12rem_1fr]">
+          <div>
+            <span className="inline-block rounded-full bg-wash px-2.5 py-1 font-mono text-[.7rem] font-medium text-ink">
+              {p.venue}
+            </span>
+          </div>
+          <div>
+            <h3 className="text-[1.0625rem] font-semibold leading-snug tracking-[-.02em] text-ink">
+              <Link href={`/research/#${p.id}`} className="hover:underline">
+                {p.title}
+              </Link>
+            </h3>
+            <p className="mt-1.5 text-[.9375rem] leading-relaxed text-muted">{p.note}</p>
+            {p.authors && (
+              <p className="mt-2 text-[.8125rem] text-muted">
+                {p.authors.split('Krishna Mohan').flatMap((s, i) =>
+                  i ? [<strong key={i} className="font-semibold text-ink">Krishna Mohan</strong>, s] : [s],
+                )}
+              </p>
+            )}
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Link href={`/research/#${p.id}`} className="rounded-full bg-wash px-3 py-1 text-[.75rem] font-medium text-ink hover:bg-chip">
+                Summary →
+              </Link>
+              {p.href && (
+                <a href={p.href} target="_blank" rel="noopener" className="rounded-full border border-black/[.12] bg-white px-3 py-1 text-[.75rem] text-ink hover:border-black/35">
+                  Paper ↗
+                </a>
+              )}
+              {p.bib && (
+                <a href={p.bib} download className="rounded-full border border-black/[.12] bg-white px-3 py-1 text-[.75rem] text-ink hover:border-black/35">
+                  BibTeX
+                </a>
+              )}
+              {p.code && (
+                <a href={p.code} target="_blank" rel="noopener" className="rounded-full border border-black/[.12] bg-white px-3 py-1 text-[.75rem] text-ink hover:border-black/35">
+                  Code ↗
+                </a>
+              )}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <figure className="mt-10">
+      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+        <p className="font-mono text-[.75rem] tracking-[.04em] text-muted uppercase">
+          Fig. 1 — Interactive Optimizer Lab
+        </p>
+        <p className="text-[.8125rem] text-muted">
+          Exact analytical gradients across a multimodal surface. Compare GD, Momentum &amp; Adam.
+        </p>
+      </div>
+      <Lab />
+    </figure>
   </section>
 );
-/** Technologies & Tools: small label, dotted rule, big outlined pills. */
-export const Tools = () => (
-  <section className="moment">
-    <div className="wrap"><Seat id="tools" className="mb-10" /></div>
-    <Train>{[0, 1].flatMap((k) => Object.entries(L).filter(([n]) => n !== 'GitHub').map(([n, l]) => <span key={n + k} className="flex shrink-0 items-center gap-2.5 pr-16 text-[1.0625rem] font-semibold tracking-tight opacity-70"><svg viewBox="0 0 24 24" className="size-[1.375rem]" fill="currentColor"><path d={l.path} /></svg>{n}</span>))}</Train>
-    <div className="wrap mt-20"><h2 className="text-[1rem]">Technologies &amp; Tools</h2><div className="dots mt-7 -mr-[clamp(1.5rem,4vw,3.5rem)]" />
-      <ul className="mt-12 flex flex-wrap gap-2 sm:gap-3">{tools.map((t, i) => <li key={t}><Rise i={(i % 9) * 0.5}><span className="tool block">{t}</span></Rise></li>)}</ul></div>
+
+/** Section 3: Selected Systems & Projects — filterable grid. */
+export const ProjectsSection = () => (
+  <section id="projects" className="wrap border-t border-black/[.08] py-16 sm:py-20 scroll-mt-16">
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <Pill n="03">Selected Systems &amp; Projects</Pill>
+        <h2 className="mt-3 text-[clamp(1.5rem,2.6vw,2rem)] font-semibold tracking-[-.03em]">
+          Inference, distributed training, agents &amp; infrastructure
+        </h2>
+      </div>
+    </div>
+    <ProjectGrid showAllLink />
   </section>
 );
-export const Jobs = () => (<section className="moment"><div className="wrap flex flex-col items-center"><Seat id="jobs" className="mb-6" /><Rise><Pill n="02">Where I’ve worked</Pill></Rise></div><JobRow /></section>);
-/** Papers, set like a reading list. */
-export const Papers = () => (<section className="moment"><div className="wrap"><div className="flex flex-col items-center"><Seat id="papers" className="mb-6" /><Rise><Pill n="03">Selected research</Pill></Rise></div>
-  <ol className="mx-auto mt-12 max-w-[56rem]">{papers.slice(0, 4).map((p, i) => <li key={p.id}><Rise i={i}><a href={`/research/#${p.id}`} className="group grid gap-x-8 gap-y-1 border-t border-black/[.08] py-6 transition-colors sm:grid-cols-[11rem_1fr_auto]"><span className="text-[.8125rem] text-muted">{p.venue}</span><span><span className="block text-balance transition-[translate] duration-500 ease-spring group-hover:translate-x-1">{p.title}</span><span className="mt-1 block text-muted">{p.note}</span></span><span className="text-muted transition-colors group-hover:text-ink max-sm:hidden">→</span></a></Rise></li>)}</ol></div></section>);
-const Art = ({ a }: { a: string }) =>
-  a === 'grid' ? <div className="grid grid-cols-5 place-content-center gap-[5%] bg-white p-[9%]">{projects.map((p) => <img key={p.slug} src={p.icon} alt="" loading="lazy" className="aspect-square w-full rounded-[24%]" />)}</div> :
-  a === 'surface' ? <div className="bg-[#101a33]"><svg viewBox="0 0 160 100" className="size-full" fill="none">{[44, 36, 28, 21, 14, 8].map((r, i) => <ellipse key={r} cx={62 - i * 1.5} cy={56 - i} rx={r * 1.5} ry={r} stroke={`rgb(125 240 200 / ${0.18 + i * 0.13})`} transform={`rotate(${-18 + i * 4} 62 56)`} />)}{[30, 22, 14, 7].map((r, i) => <ellipse key={r} cx={128} cy={30} rx={r * 1.1} ry={r} stroke={`rgb(125 240 200 / ${0.16 + i * 0.14})`} />)}<path d="M112 88C104 70 96 76 88 66S70 62 56 51" stroke="#ff6f61" strokeWidth="2.4" strokeLinecap="round" strokeDasharray="1 5" /><circle cx="55" cy="50.5" r="3.6" fill="#ff6f61" /></svg></div> :
-  a === 'tokens' ? <div className="flex flex-col justify-center gap-[7%] bg-white p-[9%]"><p className="flex flex-wrap gap-1 text-[.8125rem]">{['The', 'repository', 'has', 'a'].map((t) => <span key={t} className="rounded bg-chip px-1.5">{t}</span>)}<span className="rounded bg-flag px-1.5 text-white">?</span></p>{[['README', 66], ['license', 24], ['bug', 9]].map(([t, v]) => <p key={t} className="flex items-center gap-2 text-[.6875rem]"><span className="w-12 text-muted">{t}</span><i className="block h-2 rounded-full bg-flag" style={{ width: `${v}%` }} /></p>)}</div> :
-  <img src={me.photo} alt="" loading="lazy" style={{ objectPosition: '50% 30%' }} />;
-export const Explore = () => (
-  <section className="moment"><div className="wrap"><div className="flex flex-col items-center"><Seat id="explore" className="mb-6" /><Rise><Pill n="04">Explore</Pill></Rise></div>
-    <p className="mx-auto mt-10 max-w-[38ch] text-center text-balance"><Words text="There’s more behind these." /> <span className="text-muted"><Words text="How things work, what broke, and why I’d do it differently." start={4} /></span></p>
-    <ul className="mt-14 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">{explore.map((c, i) => <li key={c.name}><Rise i={i} className="h-full"><a href={c.href} className="group flex h-full flex-col" {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}><div className="mat"><Art a={c.art} /></div><div className="flex flex-1 flex-col pt-4"><p>{c.name} <span className="text-muted">· {c.note}</span></p><p className="mt-1 text-muted">{c.text}</p><span className="mt-4 flex flex-wrap gap-1.5">{c.tags.map((t) => <span key={t} className="rounded-full bg-wash px-2.5 py-1 text-[.75rem]">{t}</span>)}</span><span className="mt-auto pt-6 text-muted transition-colors group-hover:text-ink">{c.name} {c.href.startsWith('http') ? '↗' : '→'}</span></div></a></Rise></li>)}</ul></div></section>
+
+/** Section 4: From First Principles — essays + reading list. */
+export const WritingSection = () => (
+  <section id="writing" className="wrap border-t border-black/[.08] py-16 sm:py-20 scroll-mt-16">
+    <div className="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <Pill n="04">From First Principles</Pill>
+        <h2 className="mt-3 text-[clamp(1.5rem,2.6vw,2rem)] font-semibold tracking-[-.03em]">
+          Technical essays &amp; reading list
+        </h2>
+      </div>
+      <Link href="/first-principles/" className="text-[.875rem] text-muted transition-colors hover:text-ink">
+        All essays →
+      </Link>
+    </div>
+
+    <div className="mt-10 grid gap-8 lg:grid-cols-[1.5fr_1fr]">
+      <ul className="grid gap-5 sm:grid-cols-2">
+        {data.posts.map((p) => (
+          <li key={p.slug}>
+            <Link
+              href={`/first-principles/${p.slug}/`}
+              className="group flex h-full flex-col rounded-[1.25rem] border border-black/[.08] bg-white p-5 transition-colors hover:border-black/25"
+            >
+              <span className="font-mono text-[.7rem] text-muted">{p.kind} · {p.mins}</span>
+              <h3 className="mt-2 text-[1.0625rem] font-semibold leading-snug tracking-[-.02em] text-ink group-hover:text-flag">
+                {p.title}
+              </h3>
+              <p className="mt-2 text-[.875rem] leading-relaxed text-muted">{p.line}</p>
+              <span className="mt-auto pt-4 text-[.8125rem] font-medium text-ink">Read essay →</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      <div className="rounded-[1.25rem] border border-black/[.08] bg-white p-6">
+        <p className="font-mono text-[.75rem] tracking-[.04em] text-muted uppercase">Reading list</p>
+        <p className="mt-1 text-[.875rem] text-muted">Papers and essays I keep returning to.</p>
+        <ul className="mt-4 divide-y divide-black/[.06]">
+          {data.reading.map((r) => (
+            <li key={r.href}>
+              <a
+                href={r.href}
+                target="_blank"
+                rel="noopener"
+                className="group flex items-baseline justify-between gap-3 py-3 text-[.875rem]"
+              >
+                <span className="text-ink transition-colors group-hover:text-flag">{r.title}</span>
+                <span className="flex-none font-mono text-[.7rem] text-muted">{r.kind} ↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
 );
-export const Closing = () => (<section className="wrap pt-[clamp(6rem,14vh,11rem)] pb-[clamp(3rem,8vh,5rem)]"><Seat id="talk" kind="" className="mb-5" /><p><Words text={closing.title} /></p><Rise><p className="mt-2 max-w-[34ch] text-muted">{closing.text}</p></Rise><Rise i={1} className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center"><MetalButton href={`mailto:${me.email}?subject=Hello%20Krishna`} className="w-full sm:w-auto">Email me</MetalButton><ResumeButton className="w-full sm:w-auto" /></Rise></section>);
+
+/** Section 5: Honors & Education — compact two-column table. */
+export const HonorsEducationSection = () => (
+  <section id="honors" className="wrap border-t border-black/[.08] py-16 sm:py-20 scroll-mt-16">
+    <Pill n="05">Honors &amp; Education</Pill>
+    <div className="mt-8 grid gap-10 lg:grid-cols-[1.25fr_1fr]">
+      <div>
+        <h2 className="text-[1.125rem] font-semibold tracking-[-.02em] text-ink">Recognition &amp; competitions</h2>
+        <dl className="mt-4 divide-y divide-black/[.08] rounded-[1.25rem] border border-black/[.08] bg-white px-5">
+          {about.achievements.map((a) => (
+            <div key={a.t} className="grid gap-x-6 gap-y-0.5 py-3.5 sm:grid-cols-[1fr_auto] sm:items-baseline">
+              <dt className="text-[.9375rem] font-medium text-ink">{a.t}</dt>
+              <dd className="text-[.875rem] text-muted sm:text-right">{a.d}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div>
+        <h2 className="text-[1.125rem] font-semibold tracking-[-.02em] text-ink">Education</h2>
+        <div className="mt-4 rounded-[1.25rem] border border-black/[.08] bg-white p-6">
+          <p className="text-[1.0625rem] font-semibold tracking-[-.02em] text-ink">{about.education.school}</p>
+          <p className="mt-1 text-[.9375rem] text-ink">{about.education.degree}</p>
+          <p className="mt-1 font-mono text-[.75rem] text-muted">{about.education.years}</p>
+          <p className="mt-4 border-t border-black/[.06] pt-4 text-[.875rem] leading-relaxed text-muted">
+            <strong className="font-medium text-ink">Coursework:</strong> {about.education.grade}
+          </p>
+        </div>
+
+        <div className="mt-5 rounded-[1.25rem] border border-black/[.08] bg-white p-6">
+          <h3 className="text-[1rem] font-semibold tracking-[-.02em] text-ink">{closing.title}</h3>
+          <p className="mt-2 text-[.875rem] leading-relaxed text-muted">{closing.text}</p>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <MetalButton href={`mailto:${me.email}?subject=Hello%20Krishna`}>Email me</MetalButton>
+            <ResumeButton />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
 export const Footer = () => (
-  <footer className="wrap flex flex-wrap items-center justify-between gap-4 py-10 max-sm:pb-20 text-[.8125rem] text-muted"><span>© 2026 {me.name} · Jaipur, India · Epoch’s voice by <a href="https://elevenlabs.io" target="_blank" rel="noopener" className="hover:text-ink">ElevenLabs</a></span><span className="flex items-center gap-5"><a href={me.links[0].href} target="_blank" rel="noopener" aria-label="GitHub" className="text-ink/70 hover:text-ink"><svg viewBox="0 0 24 24" className="size-[1.125rem]" fill="currentColor"><path d={L.GitHub.path} /></svg></a><a href="/" className="font-mono text-[.75rem] text-ink/70 hover:text-ink"><span className="text-faint">$ </span>torchrun krishna.py --epoch 2</a></span></footer>
+  <footer className="wrap border-t border-black/[.08] py-10 text-[.8125rem] text-muted">
+    <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <span className="font-medium text-ink">© 2026 {me.name}</span>
+        <span>Jaipur, India</span>
+        <a href={`mailto:${me.email}`} className="hover:text-ink">{me.email}</a>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-5">
+        <a href={me.resume} target="_blank" rel="noopener" className="hover:text-ink">CV / Resume ↗</a>
+        <a href={me.links[0].href} target="_blank" rel="noopener" aria-label="GitHub" className="inline-flex items-center gap-1.5 hover:text-ink">
+          <svg viewBox="0 0 24 24" className="size-4" fill="currentColor"><path d={L.GitHub.path} /></svg>
+          GitHub
+        </a>
+        <a href={me.links[1].href} target="_blank" rel="noopener" className="hover:text-ink">LinkedIn ↗</a>
+        <button
+          type="button"
+          onClick={() => dispatchEvent(new Event('epoch:toggle'))}
+          className="font-mono text-[.75rem] text-muted underline-offset-4 hover:text-ink hover:underline"
+          title="Enable optional interactive Epoch mascot mode"
+        >
+          Interactive mode (Epoch)
+        </button>
+      </div>
+    </div>
+  </footer>
 );

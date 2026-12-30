@@ -4,8 +4,16 @@ import { stack } from '@/content/site';
 import type { Painter } from './glass';
 const L = logos as Record<string, { path: string; hex: string }>;
 
+function darkenHex(hex: string, factor = 0.72) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = Math.round(((n >> 16) & 255) * factor);
+  const g = Math.round(((n >> 8) & 255) * factor);
+  const b = Math.round((n & 255) * factor);
+  return `rgb(${r},${g},${b})`;
+}
+
 export const codeCard = (s: (typeof stack)[number]): Painter => (c, w, h) => {
-  const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, s.bg); g.addColorStop(1, `color-mix(in srgb, ${s.bg} 72%, black)`); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, s.bg); g.addColorStop(1, darkenHex(s.bg, 0.72)); c.fillStyle = g; c.fillRect(0, 0, w, h);
   const logo = L[s.name]; const k = (h * 0.42) / 24;
   if (logo) { c.save(); c.translate(w * 0.09, h * 0.29); c.scale(k, k); c.fillStyle = '#fff'; c.fill(new Path2D(logo.path)); c.restore(); }
   else { c.fillStyle = '#fff'; c.font = `700 ${h * 0.24}px -apple-system, Inter, sans-serif`; c.textBaseline = 'middle'; c.fillText(s.name.toLowerCase(), w * 0.08, h * 0.5); }
