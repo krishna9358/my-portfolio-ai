@@ -29,11 +29,12 @@ export const metadata: Metadata = {
   },
   icons: { icon: '/icon.svg' },
 };
-export const viewport: Viewport = { themeColor: '#fafaf8' };
+export const viewport: Viewport = { themeColor: '#ffffff' };
 
-// Before first paint: only enter the intro modal when explicitly opted in via ?intro=1.
+// Before first paint: decide whether motion and the intro run, so nothing flashes.
+// If the scripts never arrive, fall back to the plain, readable page.
 const boot = `(function(){var d=document.documentElement,r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r)d.classList.add('motion');
-if(!r&&location.pathname==='/'&&new URLSearchParams(location.search).get('intro')==='1'){d.classList.add('intro-on');}
+if(!r&&location.pathname==='/'&&!location.hash){d.classList.add('intro-on');history.scrollRestoration='manual'}
 setTimeout(function(){if(!d.classList.contains('ready'))d.classList.remove('motion','intro-on')},4000)})()`;
 
 const jsonLd = {
