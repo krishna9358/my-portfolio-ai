@@ -1,0 +1,152 @@
+{
+ "posts": [
+  {
+   "slug": "how-language-models-generate-text",
+   "title": "How a language model picks the next token",
+   "line": "Follow one prediction through a transformer, then change the temperature and see how the odds move.",
+   "kind": "Machine learning",
+   "mins": "4 min read",
+   "date": "6 February 2025",
+   "toc": [
+    [
+     "prompt",
+     "The unfinished sentence"
+    ],
+    [
+     "tokens",
+     "Words become positions"
+    ],
+    [
+     "attention",
+     "What can the last token see?"
+    ],
+    [
+     "sampling",
+     "One ranking, several possible answers"
+    ],
+    [
+     "inference",
+     "Why long answers take time"
+    ]
+   ],
+   "art": "<svg viewBox=\"0 0 420 240\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><path d=\"M110 150 Q110 32 326 150\" opacity=\"0.32\"/><path d=\"M164 150 Q164 40 326 150\" opacity=\"0.47\"/><path d=\"M218 150 Q218 48 326 150\" opacity=\"0.62\"/><path d=\"M272 150 Q272 56 326 150\" opacity=\"0.77\"/></g><g fill=\"currentColor\"><rect x=\"94\" y=\"150\" width=\"32\" height=\"32\" rx=\"3\"/><rect x=\"148\" y=\"150\" width=\"32\" height=\"32\" rx=\"3\"/><rect x=\"202\" y=\"150\" width=\"32\" height=\"32\" rx=\"3\"/><rect x=\"256\" y=\"150\" width=\"32\" height=\"32\" rx=\"3\"/></g><rect x=\"310\" y=\"150\" width=\"32\" height=\"32\" rx=\"3\" class=\"accent\"/><text x=\"326\" y=\"172\" text-anchor=\"middle\" fill=\"#161912\">?</text></svg>",
+   "html": "<section id=\"prompt\"><h2>The unfinished sentence</h2><p>Imagine typing <em>The repository has a</em> and pausing. As a developer, I can picture three endings immediately. A README. A license. A bug. Each would send the rest of the sentence in a different direction.</p><p>A language model has a version of this problem at every step. Given the tokens it has seen, it assigns a score to each possible next token. A decoding rule chooses one. That token joins the input for the following step.</p><p>To see where the scores come from, I’ll use a simplified decoder-only transformer. It captures the central prediction task shared by many chat models. The exact internals of a particular chatbot can differ.</p></section><section id=\"tokens\"><h2>Words become positions</h2><p>A tokenizer splits text into units the model knows. One token may represent a whole word, part of a word, punctuation or a space attached to a word. The boundary matters. The beginning of a word and the same letters after a space can have different IDs.</p><p>An ID is just an index. The model uses it to look up a learned vector called an embedding. It also needs information about order. Compare <em>the service calls the worker</em> with <em>the worker calls the service</em>. Counting tokens gives the same answer. The two systems behave differently.</p><p>Some transformers add a position vector to each embedding. Others rotate parts of the attention calculation according to position. In either case, the model can distinguish where a token appears.</p></section><section id=\"attention\"><h2>What can the last token see?</h2><p>Suppose I add an earlier sentence. <em>I just cloned the project and I need setup instructions.</em> Suddenly README looks more plausible. Attention is one mechanism that lets information from that earlier sentence influence the prediction.</p><p>At each position an attention head constructs a query, a key and a value. The query at the final position is compared with the keys at all allowed positions. A scaled dot product gives each pair a score. Softmax converts those scores into weights. The head returns a weighted sum of the corresponding values.</p><pre tabindex=\"0\"><code>score(i, j) = dot(query[i], key[j]) / √d\nweight[i]   = softmax(score[i])\noutput[i]   = Σ weight[i, j] × value[j]</code></pre><p>Here <code>d</code> is the length of a key vector. In causal attention, positions after <code>i</code> are masked before softmax. Otherwise, during training, a position could read the answer it was supposed to predict.</p><p>Several heads run in parallel. A learned projection combines their outputs. A feed-forward network transforms each position’s features, with residual connections carrying information across layers and normalization keeping the scale manageable. The final representation at the last position is projected into a score for every token in the vocabulary.</p></section><section id=\"sampling\"><h2>One ranking, several possible answers</h2><p>The scores are called logits. At temperature 1, we exponentiate the logits and divide each result by the sum. For another positive temperature, first divide every logit by that temperature. Lower values amplify differences. Higher values flatten them.</p><figure class=\"widget\" data-demo=\"tokens\">\n    <small>Try it · Sample a next token</small>\n<div class=\"prompt\">The repository has a <mark id=\"completion\">README</mark></div>\n<label class=\"temper\" for=\"temperature\">Temperature <output id=\"temp\">1.0</output></label>\n<input type=\"range\" min=\"0.2\" max=\"2\" step=\"0.1\" value=\"1\" id=\"temperature\">\n<div id=\"chances\">Scores for README, license, bug and banana are 3, 2, 1 and −1.</div>\n<button class=\"action\" id=\"sample\">Sample again ↗</button><span id=\"result\" role=\"status\"></span>\n\n    <figcaption>These four scores are illustrative. The browser computes the probabilities locally. No model is running.</figcaption></figure><p>With scores 3 and 2, the first candidate is about 2.72 times as likely as the second at temperature 1. At 0.5 the ratio grows to about 7.39. The ranking stays the same. The frequency with which you see the runner-up changes.</p><p>If you always choose the highest score, changing a positive temperature alone has no effect on that choice. The slider matters because the button samples from the distribution.</p></section><section id=\"inference\"><h2>Why long answers take time</h2><p>Training can score many positions of a known sequence in parallel. The target at each position is the next token in the training text. The loss penalizes the model when it assigns that target a low probability.</p><p>During generation, the next token is unknown until the model chooses it. Once the prompt has been processed, a key-value cache can reuse work from earlier positions. Each new step still depends on the previous choice.</p><p>That distinction is why I would measure time to first token separately from tokens per second. A long prompt can delay the first visible word. A long answer can keep a user waiting even if the first word appeared almost instantly.</p></section>\n        <section class=\"citations\"><h2>Further reading</h2><a href=\"https://arxiv.org/abs/1706.03762\" target=\"_blank\" rel=\"noopener\">Vaswani et al. · Attention Is All You Need </a><a href=\"https://huggingface.co/learn/llm-course/chapter7/6\" target=\"_blank\" rel=\"noopener\">Hugging Face · Training a causal language model from scratch </a></section>\n        <a class=\"related\" href=\"/research/#looks-matter\">Explore my study of visual prompts </a>"
+  },
+  {
+   "slug": "http-from-scratch",
+   "title": "What happens when you refresh a dashboard?",
+   "line": "Trace an HTTP request from a browser to a server and find out why a successful refresh can return no data.",
+   "kind": "Networking",
+   "mins": "3 min read",
+   "date": "28 May 2026",
+   "toc": [
+    [
+     "request",
+     "One click, two timelines"
+    ],
+    [
+     "request-format",
+     "What the browser asks for"
+    ],
+    [
+     "cache",
+     "The useful empty response"
+    ],
+    [
+     "failures",
+     "Which step failed?"
+    ]
+   ],
+   "art": "<svg viewBox=\"0 0 420 240\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\">\n        <rect x=\"67\" y=\"79\" width=\"76\" height=\"87\" rx=\"4\"/><path d=\"M67 102h76M78 91h5m5 0h5m5 0h5\"/>\n        <path d=\"M158 105h108l-8 -7m8 7-8 7M266 144H158l8 7m-8-7 8-7\"/>\n        <rect x=\"280\" y=\"79\" width=\"70\" height=\"39\" rx=\"4\"/><rect x=\"280\" y=\"127\" width=\"70\" height=\"39\" rx=\"4\"/></g>\n        <path d=\"M293 98h11m-11 48h11\" stroke=\"currentColor\" stroke-width=\"4\"/>\n        <circle cx=\"335\" cy=\"98\" r=\"5\" class=\"accent\"/><circle cx=\"335\" cy=\"146\" r=\"5\" class=\"accent\"/>\n        <g font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\"><text x=\"211\" y=\"94\">GET</text><text x=\"211\" y=\"164\">304</text></g></svg>",
+   "html": "<section id=\"request\"><h2>One click, two timelines</h2><p>An uptime dashboard says a website is down. You refresh. The spinner disappears almost instantly and the red indicator is still there. Did the dashboard check the website again?</p><p>In my uptime monitor, ping.me, the scheduler and workers measure availability. The dashboard reads their stored results. Refreshing the dashboard asks for a representation of the latest measurement. The worker has its own schedule.</p><p>Let’s build a small example API around that distinction. The paths and version numbers below are invented for this walkthrough.</p></section><section id=\"request-format\"><h2>What the browser asks for</h2><p>For a new connection to an HTTPS origin, a client typically resolves the hostname, establishes a connection and negotiates encryption. Existing connections can be reused. HTTP/1.1 and HTTP/2 commonly run over TCP. HTTP/3 uses QUIC, which integrates TLS and runs over UDP.</p><p>The wire format varies, but the method, target, headers and optional body have the same basic roles. HTTP/1.1 is handy for a walkthrough because you can read the request directly.</p><pre tabindex=\"0\"><code>GET /checks/42 HTTP/1.1\nHost: monitor.example\nAccept: application/json</code></pre><p>The path identifies a resource. <code>GET</code> asks for its current representation. The <code>Accept</code> header tells the server which formats the client can handle. The server’s <code>Content-Type</code> describes what it actually sends.</p><pre tabindex=\"0\"><code>HTTP/1.1 200 OK\nContent-Type: application/json\nCache-Control: private, no-cache\nETag: &quot;v7&quot;\n\n{&quot;id&quot;:42,&quot;state&quot;:&quot;down&quot;}</code></pre><p>The server has supplied a validator, <code>\"v7\"</code>. The browser can store this response privately, but it has to check with the server before reusing it. That is what <code>no-cache</code> means here. To instruct a cache not to store the response, use <code>no-store</code>.</p></section><section id=\"cache\"><h2>The useful empty response</h2><p>The browser can now send <code>If-None-Match: \"v7\"</code>. If the current representation still has that tag, the server can respond with <code>304 Not Modified</code>. The cache reuses the stored body. If the tag has changed, the server can return a new body with a <code>200</code>.</p><figure class=\"widget\" data-demo=\"http\">\n    <small>Try it · Revalidate a cached response</small><div class=\"choice\" role=\"group\" aria-label=\"Which copy do you have?\" data-choice=\"cache\"><button type=\"button\" data-value=\"none\" aria-pressed=\"true\">First visit</button><button type=\"button\" data-value=\"same\" aria-pressed=\"false\">Unchanged</button><button type=\"button\" data-value=\"stale\" aria-pressed=\"false\">Updated</button></div>\n    <pre id=\"wire\" aria-live=\"polite\">GET /checks/42 HTTP/1.1\nHost: monitor.example\n\nHTTP/1.1 200 OK\nETag: \"v8\"\n\n{\"id\":42,\"state\":\"up\"}</pre>\n    <figcaption>A simplified HTTP/1.1 exchange. The server has version 8. Change the browser’s cached copy to see what goes over the wire.</figcaption></figure><p>Try the unchanged and updated cases. Both contact the server. The difference is whether a new body crosses the network. A 304 can save bandwidth while still costing a round trip.</p><p>There is a more subtle issue. A perfectly fresh HTTP response can contain a measurement taken ten minutes ago. I would show the time of the last successful probe alongside the status. The time of the browser refresh answers a different question.</p></section><section id=\"failures\"><h2>Which step failed?</h2><p>When a refresh appears broken, I start with the Network panel. Did the browser make a request? Did it get a response? Could the page read the response? Those questions separate three different failures.</p><p>A DNS failure happens before an HTTP status exists. A <code>503</code> means a server responded and reported temporary unavailability. A browser may also receive a response but prevent JavaScript from reading it because the cross-origin policy does not allow that access.</p><p>The method matters when deciding whether to retry. Repeating a GET should have the same intended effect, even though the returned observation can change. Repeating a POST that creates a monitor might create two. For a create operation, I would give each logical request an idempotency key and have the server recognize repeats.</p><p>Back at the red indicator, I would compare the measurement timestamp, the response status and the last worker run. A new GET cannot rescue a stalled worker.</p></section>\n        <section class=\"citations\"><h2>Further reading</h2><a href=\"https://www.rfc-editor.org/rfc/rfc9110.html\" target=\"_blank\" rel=\"noopener\">IETF · HTTP Semantics, RFC 9110 </a><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching\" target=\"_blank\" rel=\"noopener\">MDN · HTTP caching </a><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS\" target=\"_blank\" rel=\"noopener\">MDN · Cross-origin resource sharing </a></section>\n        <a class=\"related\" href=\"/projects/ping-me/\">Follow a check through ping.me </a>"
+  },
+  {
+   "slug": "authentication-and-authorization",
+   "title": "Signed in. Can I edit this dashboard?",
+   "line": "A valid session establishes who made a request. A separate decision determines what that person can do.",
+   "kind": "Backend engineering",
+   "mins": "3 min read",
+   "date": "28 May 2026",
+   "toc": [
+    [
+     "identity",
+     "A dashboard with two teams"
+    ],
+    [
+     "session",
+     "What a session tells the server"
+    ],
+    [
+     "policy",
+     "Write the rule down"
+    ],
+    [
+     "test",
+     "The tests I would keep"
+    ]
+   ],
+   "art": "<svg viewBox=\"0 0 420 240\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n        <circle cx=\"145\" cy=\"120\" r=\"71\"/><circle cx=\"277\" cy=\"120\" r=\"71\"/>\n        <circle cx=\"145\" cy=\"104\" r=\"14\"/><path d=\"M116 149a29 26 0 0 1 58 0\"/>\n        <rect x=\"251\" y=\"110\" width=\"52\" height=\"39\" rx=\"4\"/>\n        <path d=\"M261 110V96a16 16 0 0 1 32 0v14\"/></g>\n        <circle cx=\"211\" cy=\"120\" r=\"17\" class=\"accent\"/><path d=\"M203 120l6 6 10-12\" stroke=\"#16200b\" fill=\"none\" stroke-width=\"3\"/></svg>",
+   "html": "<section id=\"identity\"><h2>A dashboard with two teams</h2><p>Imagine a product with two teams, Maps and Search. Mira can edit the Maps dashboard. She can also read the Search dashboard. The same person, the same browser and the same session have two different sets of permissions.</p><p>Authentication establishes that the request belongs to Mira. Authorization decides whether Mira may perform a particular action on a particular dashboard. I find the second question easier to reason about when I write down all three pieces — the person, the action and the resource.</p><p>Leave the resource out and you get a dangerously vague question. “Is Mira an editor?” Yes. “Is Mira an editor for Search?” No.</p></section><section id=\"session\"><h2>What a session tells the server</h2><p>In a cookie-based design, the user signs in through an authentication service. After successful verification, the server can establish a session and send an opaque identifier in a cookie. On subsequent requests the browser sends that cookie when the cookie rules permit it.</p><p>The server looks up the session and checks whether it is valid, expired or revoked. It can now identify the account. It still needs to resolve the target dashboard and its current team membership.</p><p>A signed token can be another way to carry identity and claims. A valid token can outlive a change to someone’s permissions. If the product promises immediate removal of editing access, the design has to enforce that promise, for example by checking current membership on every write.</p><p>The important timing question is what happens when Mira loads the edit screen, loses her role and then clicks Save. A check that ran only while rendering the page is already out of date.</p></section><section id=\"policy\"><h2>Write the rule down</h2><p>For this example, every dashboard belongs to one team. Viewers can read. Editors can read and rename. Anyone without a membership gets no access. The server resolves the team from the stored dashboard. The client only supplies the dashboard identifier and the proposed edit.</p><pre tabindex=\"0\"><code>def allowed(membership, action):\n    if action == &quot;read&quot;:\n        return membership in {&quot;viewer&quot;, &quot;editor&quot;}\n    if action == &quot;rename&quot;:\n        return membership == &quot;editor&quot;\n    return False</code></pre><p>This function represents just the policy. The request handler must supply a verified identity, load the right membership and enforce the decision where the operation happens. Unknown operations fall through to a denial.</p><figure class=\"widget\" data-demo=\"access\">\n    <small>Try it · Evaluate a permission rule</small><div class=\"choice\" role=\"group\" aria-label=\"Signed in as\" data-choice=\"subject\"><button type=\"button\" data-value=\"guest\" aria-pressed=\"true\">Guest</button><button type=\"button\" data-value=\"viewer\" aria-pressed=\"false\">Viewer</button><button type=\"button\" data-value=\"editor\" aria-pressed=\"false\">Editor</button></div><div class=\"choice\" role=\"group\" aria-label=\"Target dashboard\" data-choice=\"resource\"><button type=\"button\" data-value=\"same\" aria-pressed=\"true\">My team</button><button type=\"button\" data-value=\"other\" aria-pressed=\"false\">Another team</button></div><div class=\"choice\" role=\"group\" aria-label=\"Operation\" data-choice=\"operation\"><button type=\"button\" data-value=\"read\" aria-pressed=\"true\">Read</button><button type=\"button\" data-value=\"edit\" aria-pressed=\"false\">Rename</button></div>\n    <div class=\"decision\" aria-live=\"polite\"><b id=\"verdict\">401 Unauthorized</b>\n    <p id=\"why\">This dashboard requires a signed-in user.</p></div>\n    <figcaption>In this example, team members may read their own dashboards. Only editors on that team can rename one. All other requests are denied.</figcaption></figure><p>An unauthenticated request can receive a 401 challenge. A signed-in account without the required permission can receive 403. Some APIs use 404 for inaccessible resources to avoid disclosing their existence. The interface should follow a deliberate, consistent policy.</p></section><section id=\"test\"><h2>The tests I would keep</h2><p>I would keep separate tests for a viewer reading and renaming the same dashboard. Then I would hold the role fixed and change only the team. This catches the mistake of treating editor as a global privilege.</p><p>The next test changes membership after the page opens. The last test sends the same edit through every supported interface, including any bulk endpoint. Different routes can reach the same operation and should enforce the same rule.</p><p>Hiding the Rename button is useful because it saves a viewer a pointless click. The server-side decision is what protects the dashboard.</p></section>\n        <section class=\"citations\"><h2>Further reading</h2><a href=\"https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html\" target=\"_blank\" rel=\"noopener\">OWASP · Authorization Cheat Sheet </a><a href=\"https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html\" target=\"_blank\" rel=\"noopener\">OWASP · Session Management Cheat Sheet </a><a href=\"https://www.rfc-editor.org/rfc/rfc9110.html#name-status-codes\" target=\"_blank\" rel=\"noopener\">IETF · HTTP response status codes </a></section>\n        <a class=\"related\" href=\"/work/mrmed/\">See my dashboard work at MrMed </a>"
+  },
+  {
+   "slug": "json-serialization",
+   "title": "What survives a JSON round trip?",
+   "line": "Send a timestamp, a missing field and a large ID through a browser. Only some of them come back as you expect.",
+   "kind": "Data formats",
+   "mins": "3 min read",
+   "date": "28 May 2026",
+   "toc": [
+    [
+     "values",
+     "A measurement leaves the worker"
+    ],
+    [
+     "types",
+     "A date loses its type"
+    ],
+    [
+     "precision",
+     "An ID that changes in transit"
+    ],
+    [
+     "contract",
+     "A valid document can still be wrong"
+    ]
+   ],
+   "art": "<svg viewBox=\"0 0 420 240\"><g fill=\"currentColor\" font-size=\"96\" text-anchor=\"middle\"><text x=\"86\" y=\"151\">{</text><text x=\"334\" y=\"151\">}</text></g>\n        <g stroke=\"currentColor\" stroke-width=\"10\"><path d=\"M128 86h41m12 0h8m12 0h80M128 120h57m12 0h8M128 154h33m12 0h8m12 0h62\"/></g>\n        <path class=\"accent\" d=\"M217 114h45v12h-45z\"/></svg>",
+   "html": "<section id=\"values\"><h2>A measurement leaves the worker</h2><p>Suppose a worker has just checked a website. In memory it holds a timestamp, a response time and an optional error. The dashboard runs in a different process, possibly on another machine. It cannot read the worker’s memory. The two sides need an agreed representation.</p><p>Serialization turns a value into a representation that can be stored or sent. Deserialization reads that representation back into values. JSON is a text format for the middle of that trip. To send JSON over the network, a program usually encodes the text as UTF-8 bytes.</p><pre tabindex=\"0\"><code>const tick = {\n  checkedAt: new Date(&quot;2026-05-28T10:00:00Z&quot;),\n  ms: 84,\n  error: undefined\n}\n\nconst text = JSON.stringify(tick)\nconst copy = JSON.parse(text)</code></pre><p>The property names look familiar. The values deserve a second look.</p></section><section id=\"types\"><h2>A date loses its type</h2><p>JSON has strings, numbers, booleans, null, arrays and objects. It has no dedicated date type. JavaScript’s Date object supplies a JSON representation for itself, so a valid date normally becomes an ISO-formatted string.</p><pre tabindex=\"0\"><code>typeof copy.checkedAt         // &quot;string&quot;\ncopy.checkedAt instanceof Date // false\n&quot;error&quot; in copy               // false</code></pre><p>The timestamp still describes the same instant, but the receiving code cannot call Date methods on that string. Parse it deliberately at a boundary where you know the field represents a timestamp.</p><p>Meanwhile, <code>undefined</code> disappears from this object entirely. Put the same value in an array and serialization produces <code>null</code> at that position. A missing field may mean “leave the existing value alone” in an update API, while an explicit null may mean “clear this value”. The API has to define those meanings.</p></section><section id=\"precision\"><h2>An ID that changes in transit</h2><p>Consider the ID <code>9007199254740993</code>. The text is valid JSON. But ordinary JavaScript numbers use double-precision floating point, and this integer is outside the range where consecutive integers are all represented exactly.</p><figure class=\"widget\" data-demo=\"json\">\n    <small>Try it · Inspect a JSON round trip</small><div class=\"choice\" role=\"group\" aria-label=\"Sample input\" data-choice=\"example\"><button type=\"button\" data-value=\"time\" aria-pressed=\"true\">Date string</button><button type=\"button\" data-value=\"large\" aria-pressed=\"false\">Large ID</button><button type=\"button\" data-value=\"quoted\" aria-pressed=\"false\">Quoted ID</button><button type=\"button\" data-value=\"broken\" aria-pressed=\"false\">Trailing comma</button></div>\n    <label for=\"raw\">JSON input</label><textarea id=\"raw\" rows=\"3\" spellcheck=\"false\" maxlength=\"3000\">{\"checkedAt\":\"2026-05-28T10:00:00Z\",\"ms\":84}</textarea>\n    <label for=\"roundtrip\">After JSON.parse and JSON.stringify</label>\n    <pre id=\"roundtrip\" aria-live=\"polite\">{\"checkedAt\":\"2026-05-28T10:00:00Z\",\"ms\":84}</pre>\n    <p id=\"jsonnote\"></p>\n    <figcaption>Edit the sample to try your own values. The text is parsed in your browser and stays on this page.</figcaption></figure><p>Select Large ID, then Quoted ID. The first gets rounded when the browser parses the number. Wrapping that rounded result in a string afterward is too late. The second stays intact because it was a string before parsing.</p><p>For identifiers that never participate in arithmetic, I would use strings on both ends. A field called <code>ms</code> has a different job. A numeric representation makes sense there, together with an agreed unit and range.</p></section><section id=\"contract\"><h2>A valid document can still be wrong</h2><p>Try entering <code>{\"ms\":\"very fast\"}</code>. It parses cleanly. It would still break a chart expecting a number. Syntax checks answer whether the input can be read. A schema answers whether the values fit this particular application.</p><p>For the monitoring example I would require a timestamp with a time zone, a string ID and a nonnegative duration when a response exists. I would represent timeouts explicitly instead of inventing a response time of zero.</p><p>When testing a round trip, I care whether the dashboard identifies the same check, displays the same instant and plots the same duration. Comparing the original JSON text byte for byte would miss the point. Even harmless changes in spacing can change that text.</p></section>\n        <section class=\"citations\"><h2>Further reading</h2><a href=\"https://www.rfc-editor.org/rfc/rfc8259.html\" target=\"_blank\" rel=\"noopener\">IETF · JSON, RFC 8259 </a><a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify\" target=\"_blank\" rel=\"noopener\">MDN · JSON.stringify </a><a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse\" target=\"_blank\" rel=\"noopener\">MDN · JSON.parse </a></section>\n        <a class=\"related\" href=\"/projects/\">Explore the systems behind my projects </a>"
+  }
+ ],
+ "reading": [
+  {
+   "href": "https://arxiv.org/abs/2501.12948",
+   "kind": "Reasoning",
+   "title": "DeepSeek-R1"
+  },
+  {
+   "href": "https://arxiv.org/abs/2303.13217",
+   "kind": "Prompting",
+   "title": "Fairness-guided Few-shot Prompting for Large Language Models"
+  },
+  {
+   "href": "https://arxiv.org/abs/1706.03762",
+   "kind": "Transformers",
+   "title": "Attention Is All You Need"
+  },
+  {
+   "href": "https://karpathy.github.io/2015/05/21/rnn-effectiveness/",
+   "kind": "Sequence models",
+   "title": "The Unreasonable Effectiveness of Recurrent Neural Networks"
+  },
+  {
+   "href": "https://bitcoin.org/bitcoin.pdf",
+   "kind": "Systems",
+   "title": "Bitcoin — A Peer-to-Peer Electronic Cash System"
+  },
+  {
+   "href": "https://ethereum.org/en/whitepaper/",
+   "kind": "Systems",
+   "title": "Ethereum whitepaper"
+  }
+ ]
+}
