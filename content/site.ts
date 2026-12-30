@@ -23,14 +23,14 @@ export const me = {
 };
 
 export const hero = {
-  lead: 'Applied Scientist Intern at Amazon until December 2026, working on diffusion models, verifiers and test-time compute.',
-  more: 'Before that, a RAG assistant and dashboards at MrMed. Three published papers, one under review. Final-year B.Tech in Computer Science at JECRC University, class of 2027.',
+  lead: 'Applied Scientist Intern at Amazon (Aug – Dec 2026), building diffusion pipelines, VLM verifiers, and adaptive test-time compute.',
+  more: 'Previously Software Developer Intern at MrMed (Oct 2024 – Jul 2026): a RAG assistant cutting token use by ~79%, and dashboards serving 19M monthly requests. Three published papers, one first-author under review. Final-year B.Tech CSE at JECRC University (2023 – 2027).',
   card: { title: 'Looks Matter', note: 'First author, under review', href: '/research/#looks-matter' },
   record: [
     { k: 'Image quality, model-judged', v: '33% → 74%' },
     { k: 'Mean latency per image', v: '120s → 28s' },
+    { k: 'MrMed RAG token usage', v: '−79%' },
     { k: 'Published papers', v: '3' },
-    { k: 'Amazon ML Challenge top 100', v: '2×' },
   ],
 };
 
@@ -122,8 +122,8 @@ export const builds = {
   title: 'Pet projects',
   lead: 'I like knowing what happens under the import statement.',
   body: 'So I rebuild things: an inference engine, a training framework, a coding agent. Each one has a case study with the design, the trade-offs and what’s still wrong with it.',
-  open: 'I’m open to applied science, ML and software roles.',
-  pill: 'Top 100 in the Amazon ML Challenge, two editions running',
+  open: 'I’m open to applied science, ML and software engineering roles.',
+  pill: 'Amazon ML Challenge: Rank 51 (80K+ participants) & Rank 90 (40K+ teams)',
 };
 
 /** The dial. `code` is drawn on each card; `where` names real uses. */
@@ -144,20 +144,20 @@ export const tools = ['Python', 'C++', 'TypeScript', 'JavaScript', 'SQL', 'PyTor
 
 export const jobs = [
   { title: 'Amazon', slug: 'amazon', meta: 'Applied Scientist Intern, Bengaluru · Aug to Dec 2026',
-    text: 'Built an image generation and editing pipeline for sellers, from model research to SageMaker. A vision-language model checks every image and decides if another round is worth it.' },
+    text: 'Built and owned an end-to-end image generation and editing pipeline across eight seller workflows on AWS SageMaker. Designed verifier-guided adaptive test-time scaling: 33% → 74% LLM-judged quality, 120s → 28s mean latency (−76.7%), and ~85% lower average cost vs. evaluated Gemini baselines.' },
   { title: 'MrMed', slug: 'mrmed', meta: 'Software Developer Intern, remote · Oct 2024 to Jul 2026',
-    text: 'Built a RAG support assistant that uses about 79% fewer tokens, owned the customer and admin dashboards, and replaced a paid text editor.' },
+    text: 'Built a FastAPI RAG assistant (AWS Bedrock Knowledge Bases, rule-based Haiku/Sonnet routing, Redis semantic cache) cutting token use by ~79%. Owned dashboards serving 19M monthly CDN/serverless requests (<0.1% errors), lifted engagement by 20%, and saved $145/mo replacing a paid rich-text editor.' },
   { title: 'Published research', slug: 'papers', meta: 'Springer and IEEE · 2023 to now',
-    text: 'Three peer-reviewed papers on vision, federated learning and multimodal text, plus a first-author study on vision-language model safety under review.' },
+    text: 'Three peer-reviewed papers on vision (98.37% composite accuracy), federated learning (13-hospital FedAvg vs. FedProx), and multimodal news tagging (51K N24News articles), plus a first-author VLM safety study under review.' },
 ];
 
 export type Paper = { id: string; title: string; venue: string; note: string; href?: string; bib?: string; code?: string; authors?: string };
 export const papers: Paper[] = [
-  { id: 'looks-matter', title: 'Looks Matter: Measuring Presentation Sensitivity in VLM Safety Evaluation', venue: 'First author · Under review', note: 'Hold the words fixed and change only how the request looks. Does a vision-language model still make the same safety decision?' },
-  { id: 'coffee', title: 'Detection and Classification of Diseases in Coffee Plant Using CNN-XGBoost Composite Model', venue: 'ComSys 2023 · Springer', note: 'A CNN turns a leaf photo into features. XGBoost decides which disease it is.', href: 'https://link.springer.com/chapter/10.1007/978-981-97-2614-1_43', bib: '/coffee.bib', code: 'https://github.com/krishna9358/Classification-of-Diseases-in-Coffee-Plant-using-CNN-XGBoost-composite-model', authors: 'Prakhar Shukla, Bagesh Kumar, Krishna Mohan, Avni, Aryan Gupta, Pratiksh Kumar, Tanay Falor' },
-  { id: 'federated', title: 'Medical Dataset Preparation and Privacy Preservation for Improving the Healthcare Facilities Using Federated Learning Approach', venue: 'ELEXCOM 2023 · IEEE', note: 'Hospitals train one shared model while their records stay where they are. Compares FedAvg with FedProx.', href: 'https://ieeexplore.ieee.org/abstract/document/10370601', bib: '/medical.bib', code: 'https://github.com/krishna9358/Decentralized-model-training-and-medical-applications', authors: 'Bagesh Kumar, Prakhar Shukla, Krishna Mohan, Akash Bharadwaj, Yuvraj Shivam, Chandan Kumar' },
-  { id: 'news', title: 'A Natural Language Processing-Based Multimodal Deep Learning Approach for News Category Tagging', venue: 'CVIP 2023 · Springer', note: 'Single-channel, multichannel and multimodal CNNs, compared on the same job: tagging the news.', href: 'https://link.springer.com/chapter/10.1007/978-3-031-58535-7_33', bib: '/news.bib', authors: 'Bagesh Kumar, Alankar Singh, Vaidik Sharma, Yuvraj Shivam, Krishna Mohan, Prakhar Shukla, Tanay Falor, Abhishek Kumar' },
-  { id: 'aip', title: 'AIP: Agent Identity Protocol', venue: 'White paper · Draft', note: 'If an AI agent acts for you, how does a website know it’s allowed to? A proposal for agent identities and scoped permissions.', href: 'https://doi.org/10.5281/zenodo.20412275', code: 'https://github.com/krishna9358/Agentic-Identity-Protocol' },
+  { id: 'looks-matter', title: 'Looks Matter: Measuring Presentation Sensitivity in VLM Safety Evaluation', venue: 'First author · Under review', note: 'Hold the underlying request text fixed and vary only its visual presentation. Does a vision-language model preserve the same safety decision, or flip between over-refusal and unsafe compliance?' },
+  { id: 'coffee', title: 'Detection and Classification of Diseases in Coffee Plant Using CNN-XGBoost Composite Model', venue: 'ComSys 2023 · Springer', note: 'DCGAN-balanced BRACOL dataset (1,000 images/class across 5 classes). InceptionV3 features + XGBoost reached 98.37% accuracy in Table I (98.32% in abstract), cutting test error from 0.2673 to 0.0556.', href: 'https://link.springer.com/chapter/10.1007/978-981-97-2614-1_43', bib: '/coffee.bib', code: 'https://github.com/krishna9358/Classification-of-Diseases-in-Coffee-Plant-using-CNN-XGBoost-composite-model', authors: 'Prakhar Shukla, Bagesh Kumar, Krishna Mohan, Avni, Aryan Gupta, Pratiksh Kumar, Tanay Falor' },
+  { id: 'federated', title: 'Medical Dataset Preparation and Privacy Preservation for Improving the Healthcare Facilities Using Federated Learning Approach', venue: 'ELEXCOM 2023 · IEEE', note: 'Simulates 13 hospitals on the UCI Breast Cancer Wisconsin dataset (30 features, 100 rounds). Compares FedAvg (92.98%), FedProx (92.11%), and heterogeneous-epoch FedProx (91.23%) without centralizing patient data.', href: 'https://ieeexplore.ieee.org/abstract/document/10370601', bib: '/medical.bib', code: 'https://github.com/krishna9358/Decentralized-model-training-and-medical-applications', authors: 'Bagesh Kumar, Prakhar Shukla, Krishna Mohan, Akash Bharadwaj, Yuvraj Shivam, Chandan Kumar' },
+  { id: 'news', title: 'A Natural Language Processing-Based Multimodal Deep Learning Approach for News Category Tagging', venue: 'CVIP 2023 · Springer', note: 'Evaluates 51,000 N24News articles (17 classes). 4-channel text CNN reached 85.98% accuracy (+4.68 pts over single-channel 81.30%), slightly ahead of frozen-VGG19 multimodal fusion (85.39%).', href: 'https://link.springer.com/chapter/10.1007/978-3-031-58535-7_33', bib: '/news.bib', authors: 'Bagesh Kumar, Alankar Singh, Vaidik Sharma, Yuvraj Shivam, Krishna Mohan, Prakhar Shukla, Tanay Falor, Abhishek Kumar' },
+  { id: 'aip', title: 'AIP: Agent Identity Protocol', venue: 'White paper · Draft', note: 'A five-layer open protocol proposal giving autonomous AI agents cryptographically verifiable identities, scoped delegated tokens, canonical action schemas, adapter runtimes, and signed audit trails.', href: 'https://doi.org/10.5281/zenodo.20412275', code: 'https://github.com/krishna9358/Agentic-Identity-Protocol' },
 ];
 
 export const explore = [
@@ -174,11 +174,11 @@ export const about = {
   body: 'At Amazon, that meant deciding when to trust an image edit and when to spend another round of inference. At MrMed, it was how a support assistant could reuse answers to similar questions, and how writers could stay in control of AI edits.',
   education: { school: 'JECRC University, Jaipur', degree: 'B.Tech, Computer Science and Engineering', years: '2023 to 2027', grade: 'Machine Learning, Deep Learning, Algorithms, Probability and Statistics, Operating Systems, Databases' },
   achievements: [
-    { t: 'Amazon ML Challenge, 2025 and 2026', d: 'Top 100 in both editions.' },
+    { t: 'Amazon ML Challenge (two editions)', d: 'Rank 51 (80K+ participants) and Rank 90 of 40K+ teams.' },
     { t: 'Smart India Hackathon 2024', d: 'National runner-up.' },
     { t: 'Flipkart GRiD 6.0', d: 'Semi-finalist, top 50.' },
     { t: 'Anthropic Claude Global Hackathon', d: 'Selected in the top 500 worldwide.' },
-    { t: 'Amazon ML Summer School 2026', d: 'One of about 3,000 selected.' },
+    { t: 'Amazon ML Summer School 2026', d: 'Selected in the top 3,000.' },
     { t: '100xDevs Solana Mini Hackathon', d: 'Winner, with SolBot.' },
     { t: 'ET GenAI Hackathon 2026', d: 'Semi-finalist, with AutoChain.' },
     { t: 'DevFest Hackathon', d: '3rd place.' },

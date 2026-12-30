@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 278" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif">
+  <rect width="820" height="278" rx="20" fill="#f5f5f3"/>
+  <text x="28" y="34" font-size="12" font-weight="600" fill="#85858a" letter-spacing="0.06em">AIP · FIVE-LAYER AGENT IDENTITY PROTOCOL STACK</text>
+
+  <g font-size="12.5">
+    <rect x="28" y="54" width="764" height="34" rx="8" fill="#151517"/>
+    <text x="48" y="76" font-weight="600" fill="#fff">1. Agent Identity Layer</text>
+    <text x="772" y="76" text-anchor="end" font-size="11.5" fill="#c4c4c9">Cryptographically verifiable agent identity documents</text>
+
+    <rect x="28" y="96" width="764" height="34" rx="8" fill="#fff" stroke="#e2e2e5"/>
+    <text x="48" y="118" font-weight="600" fill="#151517">2. Authentication &amp; Provisioning</text>
+    <text x="772" y="118" text-anchor="end" font-size="11.5" fill="#85858a">Scoped session tokens without exposing human credentials</text>
+
+    <rect x="28" y="138" width="764" height="34" rx="8" fill="#eef3ff" stroke="#1f5eff" stroke-opacity="0.4"/>
+    <text x="48" y="160" font-weight="600" fill="#1f5eff">3. Canonical Action Schema</text>
+    <text x="772" y="160" text-anchor="end" font-size="11.5" fill="#1f5eff">Semantic, portable action definitions across platforms</text>
+
+    <rect x="28" y="180" width="764" height="34" rx="8" fill="#fff" stroke="#e2e2e5"/>
+    <text x="48" y="202" font-weight="600" fill="#151517">4. Adapter Runtime</text>
+    <text x="772" y="202" text-anchor="end" font-size="11.5" fill="#85858a">Maps canonical actions to external APIs &amp; SaaS services</text>
+
+    <rect x="28" y="222" width="764" height="34" rx="8" fill="#e2f6ec" stroke="#0f7a4d" stroke-opacity="0.35"/>
+    <text x="48" y="244" font-weight="600" fill="#0f7a4d">5. Audit &amp; Trust Layer</text>
+    <text x="772" y="244" text-anchor="end" font-size="11.5" fill="#0f7a4d">Signed, machine-readable, reversible action records</text>
+  </g>
+</svg>
