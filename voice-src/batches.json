@@ -1,0 +1,90 @@
+[
+ {
+  "ids": [
+   "born",
+   "ribbon",
+   "present",
+   "hero",
+   "builds",
+   "lyric",
+   "reel",
+   "dial",
+   "tools",
+   "jobs",
+   "papers",
+   "explore",
+   "talk",
+   "menu",
+   "work",
+   "projects",
+   "case",
+   "lab",
+   "blog",
+   "post"
+  ],
+  "text": "[surprised] Oh, hey. I'm Epoch. [amused] You just ran a script off the internet. [deadpan] Bold. [long pause] [whispers] That sign? It says he's open to work. [sarcastic] Subtle, I know. [long pause] [warmly] And that's Krishna. He trains models. [chuckles] I was one of the easier ones. [long pause] [playfully] Scientist, M.L. engineer, software engineer. He couldn't pick a loss function, [deadpan] so he's optimising all three. [long pause] [cheerfully] Meet the pet projects. No fur, no walks. [deadpan] Just seg faults and joy. [long pause] [thoughtful] A beautiful photo of the wrong product is still wrong. So I built a pipeline that checks its own work, and stops once it's good enough. [proudly] Two minutes became twenty-eight seconds. [long pause] [deadpan] His words, not mine. I'd have opened with the robot. [long pause] [proudly] His greatest hits, on loop. I've seen it nine hundred times. [flatly] Still converging. [long pause] [excited] Keep scrolling, it spins! [deadpan] This is what counts as fun around here. [long pause] [confidently] Every tool he uses. He's read all the docs. [hesitates] Well. Some of the docs. [long pause] [confidently] Amazon and Mister Med. Real companies, with real users. [whispers] I checked. [long pause] [proudly] Three papers published, one under review. [nervously] Reviewer two, if you're here: be nice. [long pause] [cheerfully] Pick a door. They're all good. [deadpan] I'm hard coded to say that. [long pause] [warmly] And that's the full run. Hire him, and I'll finally stop talking. [mischievously] Probably. [long pause] [casually] Alright. Where to? [long pause] [cheerfully] The day jobs. With diagrams. [smugly] You did ask for technical. [long pause] [playfully] The pet projects, up close. He says he has no favourites. [whispers] He's lying. [long pause] [confidently] Case study time. How it works, why it's built that way, [sighs] and what still hurts. [long pause] [excited] Welcome to the lab. Please don't touch the gradients. [laughs] Okay, fine. Touch them. [long pause] [amused] He explains things from scratch, because \"just import it\" wasn't a good enough answer. [long pause] [softly] Get comfortable. [mischievously] There's something to poke about halfway down."
+ },
+ {
+  "ids": [
+   "about",
+   "contact",
+   "poke1",
+   "poke2",
+   "poke3",
+   "goggles",
+   "grad",
+   "dj",
+   "idle",
+   "idle2",
+   "idle3",
+   "chai",
+   "selfie",
+   "docs",
+   "wake",
+   "sound",
+   "resume1",
+   "resume2",
+   "quip-cpuinfer",
+   "quip-torchfeather",
+   "quip-entity-resolution",
+   "quip-inspectra",
+   "quip-softmax",
+   "quip-ping-me",
+   "quip-genos",
+   "quip-autochain",
+   "quip-solbot"
+  ],
+  "text": "[dramatically] The origin story. [deadpan] Spoiler: it's mostly debugging. [long pause] [warmly] Write to him. He replies faster than his first inference engine. [chuckles] Low bar, honestly. [long pause] [impressed] Gold. Finally, a reward signal I respect. [long pause] [mysteriously] Dark mode. Now I look like I know Vim. [long pause] [relieved] And back to baseline. Every experiment needs one. [long pause] [seriously] Safety goggles. We're about to divide by zero. [long pause] [proudly] Class of twenty twenty-seven. I audited. [whispers] Loudly. [long pause] [coolly] Headphones on. Do not disturb. Model's training. [long pause] [softly] Take your time. I have, like, infinite context. [long pause] [whispers] Psst. There's more below. No spoilers. [long pause] [playfully] Still there? [sighs] Same. I live here. [long pause] [contentedly] Chai break. It's a synchronisation barrier. [long pause] [cheerfully] Selfie! For the validation set. [long pause] [whispers] Reading a paper. Skipped straight to the results. [long pause] [startled] Huh? I wasn't asleep. I was in a local minimum. [long pause] [relieved] Oh good, sound! I've been monologuing to no one. [long pause] [clears throat] Right. Where was I? [long pause] [embarrassed] Restoring from checkpoint. Anyway. [long pause] [proudly] An L.L.M. engine in plain C plus plus. [deadpan] A quarter of a token per second. Go make tea. [long pause] [cheerfully] One model, many G.P.U.s. Like a group project, [sarcastic] except everyone does the work. [long pause] [amazed] Seventeen trillion possible pairs. He checked thirty-nine million. [amused] Lazy. In a brilliant way. [long pause] [cheerfully] It reads your whole pull request. [deadpan] Which makes one of us. [long pause] [warmly] A coding agent that asks before it deletes things. [smugly] Raised well. [long pause] [playfully] Checks on your website every three minutes. Clingy? Yes. Useful? Also yes. [long pause] [excited] Type a sentence, get an app. [flatly] It can't fix your taste, though. [long pause] [thoughtful] When a step fails, it retries, or asks a human. [impressed] Very mature, honestly. [long pause] [proudly] This one won a hackathon. [sighs] It's been insufferable ever since."
+ },
+ {
+  "ids": [
+   "quip-cpuinfer-2",
+   "quip-torchfeather-2",
+   "quip-entity-resolution-2",
+   "quip-inspectra-2",
+   "quip-softmax-2",
+   "quip-ping-me-2",
+   "quip-genos-2",
+   "quip-autochain-2",
+   "quip-solbot-2",
+   "shout-pytorch",
+   "shout-python",
+   "shout-cpp",
+   "shout-scikitlearn",
+   "shout-langgraph",
+   "shout-aws",
+   "shout-redis",
+   "shout-typescript",
+   "shout-nextjs",
+   "shout-docker"
+  ],
+  "text": "[amused] It recomputes everything, for every token. He calls it a baseline. [deadpan] I call it cardio. [long pause] [thoughtful] Sixty-four experts, and only six get asked. [sighs] I've been in that meeting. [long pause] [impressed] Ten million records, tidied up. [ashamed] My bookmarks could never. [long pause] [cheerfully] Feedback on your code, minus the passive aggression. [long pause] [seriously] Repeat yourself three times and it stops you. [whispers] I know people who need that. [long pause] [dramatically] If your site goes down, it knows before you do. [amused] Rude, but fair. [long pause] [impressed] It writes the app and runs it too. [jealous] Overachiever. [long pause] [sincerely] It knows when to stop and ask for help. I'm taking notes. [long pause] [confidently] Seven nodes, two opinions, [quickly] zero financial advice. [long pause] [excited] PyTorch! Autograd! [long pause] [excited] Python! Indent! [long pause] [excited] C plus plus! Segfault! [long pause] [excited] Sigh-kit learn! Fit! [long pause] [excited] LangGraph! Nodes! [long pause] [excited] A.W.S.! Ka-ching! [long pause] [excited] Reddis! Zoom! [long pause] [excited] TypeScript! Strict! [long pause] [excited] Next J.S.! Next! [long pause] [excited] Docker! Whale!"
+ },
+ {
+  "ids": [
+   "quip-freshness",
+   "quip-freshness-2"
+  ],
+  "text": "[amused] It judges fruit for a living. [deadpan] And honestly? Same. [long pause] [proudly] Top fifty at Flipkart Grid. [outraged] The bananas were robbed."
+ }
+]
