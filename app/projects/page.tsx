@@ -1,9 +1,15 @@
 import type { Metadata } from 'next';
-import { projects } from '@/content/site';
-import { caseBy } from '@/content/cases';
-import { Rise, Seat, Words } from '@/components/ui';
+import ProjectGrid from '@/components/ProjectGrid';
+import { Seat, Words } from '@/components/ui';
 import { Footer } from '@/components/Sections';
-export const metadata: Metadata = { title: 'Pet projects — Krishna Mohan', description: 'Ten case studies: inference, distributed training, entity resolution, agents and the systems around them.' };
+
+export const metadata: Metadata = {
+  title: 'Projects — Krishna Mohan',
+  description: 'Selected ML systems, inference, distributed training, research competitions, AI agents, and full-stack case studies.',
+  alternates: { canonical: '/projects/' },
+  openGraph: { url: '/projects/', title: 'Projects — Krishna Mohan', description: 'Selected systems & engineering case studies.', images: ['/og.jpg'] },
+};
+
 const moreRepos = [
   { name: 'neuron', lang: 'TypeScript', desc: 'A CLI-based AI agent built from scratch, including hand-written provider abstractions instead of LangChain.', href: 'https://github.com/krishna9358/neuron' },
   { name: 'ping.me (Rust)', lang: 'Rust · Poem · Tokio', desc: 'Companion Rust workspace rewrite of the uptime monitor backend using Poem, Tokio async runtime, and PostgreSQL.', href: 'https://github.com/krishna9358/ping.me---rust' },
@@ -12,9 +18,41 @@ const moreRepos = [
   { name: 'Job Radar', lang: 'Python stdlib · Actions', desc: 'Zero-dependency aggregator polling 54 company hiring APIs (Greenhouse, Ashby, Lever, Workday, custom) every 6 hours.', href: 'https://github.com/krishna9358/job-radar' },
   { name: 'nanograd', lang: 'Python', desc: 'A tiny educational autograd and neural-network framework built from scratch to verify backpropagation fundamentals.', href: 'https://github.com/krishna9358/nanograd' },
 ];
+
 export default function Projects() {
-  return (<><main className="wrap pt-28"><Seat id="projects" kind="" className="mb-8" /><h1><Words text="Pet projects" /></h1><p className="max-w-[44ch] text-muted">Things I built to find out how they work. Each one opens into a case study with the design, the trade-offs and what still hurts.</p>
-    <ul className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{projects.map((p, i) => { const n = caseBy(p.slug).numbers?.[0]; return <li key={p.slug}><Rise i={i % 3} className="h-full"><a href={`/projects/${p.slug}/`} className="group flex h-full flex-col"><div className="mat"><img src={p.icon} alt="" loading="lazy" style={{ width: '38%', aspectRatio: 1, borderRadius: '23%', boxShadow: '0 18px 40px -18px rgb(0 0 0 / .4)' }} />{n && <span className="absolute right-3 bottom-3 w-auto rounded-full bg-white px-2.5 py-1 text-[.6875rem]" style={{ width: 'auto', aspectRatio: 'auto', borderRadius: 99 }}><b className="font-medium">{n[1]}</b> <span className="text-muted">{n[0].toLowerCase()}</span></span>}</div>
-      <div className="flex flex-1 flex-col pt-4"><p>{p.title} <span className="text-muted">· {p.kind}</span></p><p className="mt-1 text-muted">{caseBy(p.slug).line}</p><span className="mt-4 flex flex-wrap gap-1.5">{p.tech.map((t) => <span key={t} className="rounded-full bg-wash px-2.5 py-1 text-[.75rem]">{t}</span>)}</span><span className="mt-auto pt-5 text-muted transition-colors group-hover:text-ink">Read the case study →</span></div></a></Rise></li>; })}</ul>
-    <section className="case-row mt-20"><h2>More systems &amp; open source</h2><Rise className="case-body"><p className="text-muted">Additional repositories and packages from GitHub across Rust, agents, developer tooling, and fundamentals.</p><ul>{moreRepos.map((r) => <li key={r.href}><a href={r.href} target="_blank" rel="noopener" className="group grid gap-x-6 gap-y-1 border-t border-black/[.08] py-4 sm:grid-cols-[13rem_1fr_auto]"><span className="font-medium">{r.name}<span className="block text-[.75rem] font-normal text-muted">{r.lang}</span></span><span className="text-muted">{r.desc}</span><span className="text-muted transition-colors group-hover:text-ink max-sm:hidden">↗</span></a></li>)}</ul></Rise></section></main><Footer /></>);
+  return (
+    <>
+      <main className="wrap pt-28 pb-16">
+        <Seat id="projects" kind="" className="mb-6" />
+        <h1 className="text-[2rem] font-semibold tracking-[-.035em] sm:text-[2.5rem]"><Words text="Selected Systems & Projects" /></h1>
+        <p className="mt-2 max-w-[52ch] text-muted">Things I built from the ground up to understand every layer. Filter by focus area or open any case study for design trade-offs and known limitations.</p>
+
+        <div className="mt-10">
+          <ProjectGrid />
+        </div>
+
+        <section className="case-row mt-20">
+          <h2 className="text-[1rem] font-medium">More systems &amp; open source</h2>
+          <div className="case-body">
+            <p className="text-muted">Additional repositories and packages from GitHub across Rust, agents, developer tooling, and fundamentals.</p>
+            <ul>
+              {moreRepos.map((r) => (
+                <li key={r.href}>
+                  <a href={r.href} target="_blank" rel="noopener" className="group grid gap-x-6 gap-y-1 border-t border-black/[.08] py-4 sm:grid-cols-[13rem_1fr_auto]">
+                    <span className="font-medium text-ink">
+                      {r.name}
+                      <span className="block text-[.75rem] font-normal text-muted">{r.lang}</span>
+                    </span>
+                    <span className="text-muted">{r.desc}</span>
+                    <span className="text-muted transition-colors group-hover:text-ink max-sm:hidden">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
 }
