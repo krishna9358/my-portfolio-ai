@@ -8,13 +8,6 @@ import Looks from '@/components/Looks';
 export const metadata: Metadata = {
   title: 'Research — Krishna Mohan',
   description: 'Three peer-reviewed papers (Springer, IEEE), one first-author VLM safety paper under review, AIP white paper, and an interactive optimizer lab.',
-  alternates: { canonical: '/research/' },
-  openGraph: {
-    url: '/research/',
-    title: 'Research — Krishna Mohan',
-    description: 'Three peer-reviewed papers (Springer, IEEE), one first-author VLM safety paper under review, and an interactive optimizer lab.',
-    images: ['/og.jpg'],
-  },
 };
 
 const Bars = ({ items, cap }: { items: [string, number, string, boolean?][]; cap?: string }) => (
@@ -50,10 +43,10 @@ export default function Research() {
   const [looks, coffee, federated, news, aip] = papers;
   return (
     <>
-      <main className="wrap pt-28 pb-16">
-        <Seat id="lab" kind="" className="mb-6" />
-        <h1 className="text-[2rem] font-semibold tracking-[-.035em] sm:text-[2.5rem]"><Words text="Research" /></h1>
-        <p className="mt-2 max-w-[52ch] text-muted">Three peer-reviewed papers (Springer &amp; IEEE), one first-author VLM safety evaluation under review, a protocol white paper, and an interactive optimizer lab.</p>
+      <main className="wrap pt-28">
+        <Seat id="lab" kind="" className="mb-8" />
+        <h1><Words text="Research" /></h1>
+        <p className="max-w-[48ch] text-muted">Three peer-reviewed papers (Springer &amp; IEEE), one first-author VLM safety evaluation under review, a protocol white paper, and an interactive optimizer lab.</p>
 
         <section id="lab" className="mt-14 scroll-mt-20">
           <h2 className="text-[1.5rem] tracking-[-.03em]">One surface, three optimizers</h2>
